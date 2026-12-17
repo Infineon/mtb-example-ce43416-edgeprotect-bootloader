@@ -56,7 +56,16 @@ const struct bootutil_key bootutil_keys[] = {
         .len = &xmss_pub_key_len,
     }
 };
-#elif defined(MCUBOOT_SIGN_MLDSA87) || defined(MCUBOOT_SIGN_MLDSA65) || defined(MCUBOOT_SIGN_MLDSA44)
+#elif defined(MCUBOOT_MLDSA_PURE)
+extern const unsigned char pure_ml_dsa_pub_key[];
+extern const unsigned int pure_ml_dsa_pub_key_len;
+const struct bootutil_key bootutil_keys[] = {
+    [0] = {
+        .key = pure_ml_dsa_pub_key,
+        .len = &pure_ml_dsa_pub_key_len,
+    }
+};
+#elif defined(MCUBOOT_SIGN_MLDSA87) || defined(MCUBOOT_SIGN_MLDSA65) || defined(MCUBOOT_SIGN_MLDSA44) && !defined(MCUBOOT_MLDSA_PURE)
 extern const unsigned char mldsa_pub_key[];
 extern const unsigned int mldsa_pub_key_len;
 const struct bootutil_key bootutil_keys[] = {

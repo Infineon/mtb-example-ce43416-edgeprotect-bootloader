@@ -1044,9 +1044,9 @@ All features are configured through `platforms/PSC3_P8/feature_config.json`. Aft
 
 | Option | Values | Purpose | Default |
 |--------|--------|---------|---------|
-| `validation_key_type` | `ECDSA-256/384/521`, `LMS_SHA256_M32_H10`, `XMSS_SHA2_10_256`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87` | Signature algorithm | `""` (not set) |
+| `validation_key_type` | `ECDSA-256/384/521`, `LMS_SHA256_M32_H10`, `XMSS_SHA2_10_256`, `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, `PURE-ML-DSA-44`, `PURE-ML-DSA-65`, `PURE-ML-DSA-87` | Signature algorithm | `""` (not set) |
 | `validation_key` | Path to `.pem` or `.der` file | Public key for verification | `""` (not set) |
-| `ml_dsa_sig_hash` | `SHA256`, `SHA384`, `SHA512` | Pre-hash function for ML-DSA signatures | `""` (SHA256 default) |
+| `ml_dsa_sig_hash` | `SHA256`, `SHA384`, `SHA512` | Pre-hash function for HashML-DSA signatures. Must not be set for Pure ML-DSA (`PURE-ML-DSA-*`) | `""` (SHA256 default) |
 | `validate_boot` | `true/false` | Verify primary slot | `false` |
 | `validate_upgrade` | `true/false` | Verify upgrade slot | `false` |
 | `image_encryption` | `true/false` | Enable image encryption | `false` |
@@ -1066,7 +1066,7 @@ Verify application authenticity using cryptographic signatures before booting.
 **What it does:**
 - Validates application integrity using public key cryptography
 - Prevents execution of unsigned or tampered firmware
-- Supports ECDSA (P-256/384/521), LMS, XMSS, and ML-DSA signature algorithms
+- Supports ECDSA (P-256/384/521), LMS, XMSS, HashML-DSA, and Pure ML-DSA signature algorithms
 
 **How it works:**
 1. Bootloader embeds public key during build
@@ -1107,6 +1107,9 @@ Set signature type and public key path (choose one):
 | ML-DSA | `ML-DSA-44` | Post-quantum resistant |
 | ML-DSA | `ML-DSA-65` | Post-quantum resistant |
 | ML-DSA | `ML-DSA-87` | Post-quantum resistant |
+| Pure ML-DSA | `PURE-ML-DSA-44` | Post-quantum resistant, signs the message directly (no pre-hash) |
+| Pure ML-DSA | `PURE-ML-DSA-65` | Post-quantum resistant, signs the message directly (no pre-hash) |
+| Pure ML-DSA | `PURE-ML-DSA-87` | Post-quantum resistant, signs the message directly (no pre-hash) |
 
 
 <details open>
@@ -1223,6 +1226,54 @@ Set signature type and public key path (choose one):
 
 </details>
 
+<details>
+<summary><b>Pure ML-DSA 44 (Click to expand)</b></summary>
+
+```json
+{
+    "security_setup": {
+        "validation_key_type": { "value": "PURE-ML-DSA-44" },
+        "validation_key": { "value": "../keys/pure_ml_dsa_key_public_44.der" }
+    }
+}
+```
+
+> **Note:** Do not set `ml_dsa_sig_hash` for Pure ML-DSA; the build fails if it is set.
+
+</details>
+
+<details>
+<summary><b>Pure ML-DSA 65 (Click to expand)</b></summary>
+
+```json
+{
+    "security_setup": {
+        "validation_key_type": { "value": "PURE-ML-DSA-65" },
+        "validation_key": { "value": "../keys/pure_ml_dsa_key_public_65.der" }
+    }
+}
+```
+
+> **Note:** Do not set `ml_dsa_sig_hash` for Pure ML-DSA; the build fails if it is set.
+
+</details>
+
+<details>
+<summary><b>Pure ML-DSA 87 (Click to expand)</b></summary>
+
+```json
+{
+    "security_setup": {
+        "validation_key_type": { "value": "PURE-ML-DSA-87" },
+        "validation_key": { "value": "../keys/pure_ml_dsa_key_public_87.der" }
+    }
+}
+```
+
+> **Note:** Do not set `ml_dsa_sig_hash` for Pure ML-DSA; the build fails if it is set.
+
+</details>
+
 **Key generation example:**
 ```bash
 edgeprotecttools create-key --key-type ECDSA-P256 --output my-priv-key.pem my-pub-key.pem
@@ -1291,7 +1342,7 @@ edgeprotecttools sign-image ... --key keys/xmss-priv-key.der
 <summary><b>ML-DSA 44(Click to expand)</b></summary>
 
 ```bash
-edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_44.der --sha sha256
+edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_44.der --sha sha256 --ml-dsa-mode hash-ml-dsa
 ```
 
 </details>
@@ -1300,7 +1351,7 @@ edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_44.der --sha sha25
 <summary><b>ML-DSA 65(Click to expand)</b></summary>
 
 ```bash
-edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_65.der --sha sha256
+edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_65.der --sha sha256 --ml-dsa-mode hash-ml-dsa
 ```
 
 </details>
@@ -1309,7 +1360,34 @@ edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_65.der --sha sha25
 <summary><b>ML-DSA 87(Click to expand)</b></summary>
 
 ```bash
-edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_87.der --sha sha256
+edgeprotecttools sign-image ... --key keys/ml_dsa_key_private_87.der --sha sha256 --ml-dsa-mode hash-ml-dsa
+```
+
+</details>
+
+<details>
+<summary><b>Pure ML-DSA 44 (Click to expand)</b></summary>
+
+```bash
+edgeprotecttools sign-image ... --key keys/pure_ml_dsa_key_private_44.der --ml-dsa-mode pure-ml-dsa
+```
+
+</details>
+
+<details>
+<summary><b>Pure ML-DSA 65 (Click to expand)</b></summary>
+
+```bash
+edgeprotecttools sign-image ... --key keys/pure_ml_dsa_key_private_65.der --ml-dsa-mode pure-ml-dsa
+```
+
+</details>
+
+<details>
+<summary><b>Pure ML-DSA 87 (Click to expand)</b></summary>
+
+```bash
+edgeprotecttools sign-image ... --key keys/pure_ml_dsa_key_private_87.der --ml-dsa-mode pure-ml-dsa
 ```
 
 </details>

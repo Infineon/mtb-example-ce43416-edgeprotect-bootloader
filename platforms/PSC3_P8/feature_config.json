@@ -4,7 +4,7 @@
     "target": "PSC3_P8",
     "security_setup": {
         "validation_key_type": {
-            "description": "Type of the image validation key. Possible values: 'ECDSA-256', 'ECDSA-384', 'ECDSA-521' 'LMS_SHA256_M32_H10', 'XMSS_SHA2_10_256', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87'",
+            "description": "Type of the image validation key. Possible values: 'ECDSA-256', 'ECDSA-384', 'ECDSA-521' 'LMS_SHA256_M32_H10', 'XMSS_SHA2_10_256', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87', 'PURE-ML-DSA-44', 'PURE-ML-DSA-65', 'PURE-ML-DSA-87'",
             "value": ""
         },
         "validation_key": {
@@ -13,7 +13,7 @@
         },
 
         "ml_dsa_sig_hash": {
-            "description": "Hash function used for ML-DSA signature generation. Possible values: 'SHA256', 'SHA384', 'SHA512'",
+            "description": "Hash function used for ML-DSA signature generation. Must not be set for PURE_ML-DSA. Possible values: 'SHA256', 'SHA384', 'SHA512'",
             "value": ""
         },
 

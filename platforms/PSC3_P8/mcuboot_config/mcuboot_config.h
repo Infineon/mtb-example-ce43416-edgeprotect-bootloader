@@ -82,6 +82,11 @@
 #define MCUBOOT_SIGN_MLDSA44
 #endif
 
+/* Use Pure ML-DSA signature */
+#ifdef USE_PURE_MLDSA
+#define MCUBOOT_MLDSA_PURE
+#endif
+
 // #define MCUBOOT_SIGN_EC
 
 /*
